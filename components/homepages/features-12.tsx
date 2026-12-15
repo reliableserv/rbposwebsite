@@ -2,32 +2,32 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import type { Variants } from "motion/react";
-import { CalendarCheck2, LayoutPanelLeft, Receipt } from "lucide-react";
+import { Gem, ShieldCheck, Handshake } from "lucide-react";
 
 const cards = [
   {
-    icon: LayoutPanelLeft,
-    statement: "See every schedule in one place.",
+    icon: ShieldCheck,
+    statement: "Mission",
     description:
-      "Rooms, providers, and equipment share a single live calendar, so double-bookings disappear before they happen.",
+      "To deliver exceptional and professional back-office support services to our travel industry partners through a highly trained and dedicated team, while fostering a safe. supportive, and empowering work environment for our staff.",
     surface: "bg-neutral-100 dark:bg-neutral-900",
     heading: "text-neutral-950 dark:text-white",
     body: "text-neutral-600 dark:text-neutral-400",
   },
   {
-    icon: CalendarCheck2,
-    statement: "Close the day's admin in minutes.",
+    icon: Gem,
+    statement: "Vision",
     description:
-      "Intake, notes, and follow-ups are drafted for you and routed to the right person for a one-tap sign-off.",
+      "To be the best outsourcing solution who delivers excellent and personalized customer service with loyal and professional staff.",
     surface: "bg-neutral-200/70 dark:bg-neutral-800/70",
     heading: "text-neutral-950 dark:text-white",
     body: "text-neutral-600 dark:text-neutral-400",
   },
   {
-    icon: Receipt,
-    statement: "Collect on time, every time.",
+    icon: Handshake,
+    statement: "Operations Partner",
     description:
-      "Claims go out clean the first time, and the billing engine quietly chases the rest in the background.",
+      "With a strong focus on accuracy, flexibility, and customer service excellence, Reliable BPO Services partners with businesses to manage essential administrative and operational functions while allowing clients to focus on their core business activities. We pride ourselves on building long-term partnerships.",
     surface: "bg-neutral-950 dark:bg-white",
     heading: "text-white dark:text-neutral-950",
     body: "text-neutral-400 dark:text-neutral-600",
@@ -71,16 +71,18 @@ export function Features12() {
             variants={rise}
             className="text-balance text-3xl font-medium leading-[1.08] tracking-tight text-neutral-950 sm:text-4xl lg:text-5xl dark:text-white"
           >
-            The whole clinic, moving in step.
+            Welcome to Reliable Services
           </motion.h2>
 
           <motion.p
             variants={rise}
             className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-neutral-600 sm:text-lg dark:text-neutral-400"
           >
-            Meridian replaces the patchwork of schedulers, task lists, and
-            billing tools with one system that carries the day from first visit
-            to final payment.
+            At Reliable Services, we simplify business operations with expert
+            BPO solutions for the travel industry. From accounting, bookkeeping,
+            commission chasing, and back-office support, our dedicated team
+            keeps things running smoothly so you can focus on growing your
+            business.
           </motion.p>
         </motion.div>
 
@@ -99,10 +101,7 @@ export function Features12() {
                 variants={rise}
                 className={`flex min-h-[320px] flex-col rounded-2xl p-6 sm:p-8 lg:min-h-[400px] ${card.surface}`}
               >
-                <Icon
-                  className={`h-7 w-7 ${card.heading}`}
-                  strokeWidth={1.5}
-                />
+                <Icon className={`h-7 w-7 ${card.heading}`} strokeWidth={1.5} />
 
                 <div className="mt-auto pt-14 sm:pt-16">
                   <h3

@@ -6,31 +6,25 @@ import Faq9 from "@/components/homepages/faq-9";
 import Logos2 from "@/components/homepages/logos-2";
 import Footer5 from "@/components/homepages/footer-5";
 import Navigation9 from "@/components/homepages/navigation-9";
+import Gallery4 from "@/components/homepages/gallery-4";
+import Mission from "@/components/homepages/missionvision";
 
-/**
- * Untitled landing page
- *
- * Composed with the React Bits Landing Builder.
- *
- * The wrapper below sets `--rb-section-min-h: 0px`, which lets content
- * sections take their natural height instead of each filling the viewport.
- * Remove it and every section reverts to full-screen, which is the correct
- * behaviour when a block is used on its own.
- */
 export default function Page() {
   return (
     <main
       className="w-full"
       style={{ "--rb-section-min-h": "0px" } as React.CSSProperties}
     >
+      <Navigation9 />
       <Hero20 />
-      <Features12 />
+      {/* <Features12 /> */}
+      <Mission />
+      <Gallery4 />
       <SocialProof10 />
       <Faq11 />
       <Faq9 />
       <Logos2 />
       <Footer5 />
-      <Navigation9 />
     </main>
   );
 }

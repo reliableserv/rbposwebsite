@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950";
@@ -11,7 +13,13 @@ export default function Navigation9() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
-  const links = ["Products", "Platform", "Pricing", "Company"];
+  const links = [
+    "Home",
+    "Services",
+    "About",
+    "Legal & Policies",
+    "Why Choose Us",
+  ];
 
   useEffect(() => {
     const el = sentinelRef.current;
@@ -40,15 +48,19 @@ export default function Navigation9() {
                   : "rounded-none border border-transparent bg-transparent"
               }`}
             >
-              <a
-                href="#"
-                className={`flex items-center gap-2 rounded-full font-semibold text-neutral-950 dark:text-white ${focusRing}`}
+              <Link
+                href="/"
+                className="flex items-center rounded-full px-3 py-1.5 transition-colors hover:bg-slate-100/90"
               >
-                <span className="grid h-7 w-7 place-items-center rounded-[8px] bg-neutral-950 text-xs font-semibold text-white dark:bg-white dark:text-neutral-950">
-                  N
-                </span>
-                <span className="tracking-tight">Northwind</span>
-              </a>
+                <Image
+                  src="/rs-logo-1.webp"
+                  alt="Reliable Services"
+                  width={180}
+                  height={48}
+                  priority
+                  className="h-10 w-auto md:h-11"
+                />
+              </Link>
 
               <div className="hidden items-center gap-8 px-4 md:flex">
                 {links.map((link) => (
@@ -65,9 +77,9 @@ export default function Navigation9() {
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
-                  className={`hidden h-10 cursor-pointer items-center rounded-full bg-neutral-950 px-5 text-sm font-medium text-white transition-colors duration-200 hover:bg-neutral-800 active:scale-[0.98] sm:inline-flex dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 ${focusRing}`}
+                  className={`hidden h-10 cursor-pointer items-center rounded-full bg-blue-600 px-5 text-sm font-medium text-white transition-colors duration-200 hover:bg-blue-700 active:scale-[0.98] sm:inline-flex dark:bg-blue-500 dark:text-white dark:hover:bg-blue-600 ${focusRing}`}
                 >
-                  Get started
+                  Contact us
                 </button>
                 <button
                   type="button"
@@ -107,7 +119,7 @@ export default function Navigation9() {
                     type="button"
                     className={`mt-1 h-11 w-full cursor-pointer rounded-full bg-neutral-950 px-5 text-sm font-medium text-white transition-colors duration-200 hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 ${focusRing}`}
                   >
-                    Get started
+                    Contact us
                   </button>
                 </motion.div>
               )}

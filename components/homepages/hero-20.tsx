@@ -1,40 +1,69 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 
 const wordmarks = [
   {
-    name: "Halcyon",
+    name: "Travel Beyond Group",
     className: "font-serif text-lg italic tracking-tight sm:text-xl",
   },
   {
-    name: "VERTEX",
+    name: "Spencer Travel",
     className: "text-sm font-semibold tracking-[0.3em] sm:text-base",
   },
   {
-    name: "loopwork",
+    name: "Pulse Travel",
     className: "text-lg font-medium tracking-tighter sm:text-xl",
   },
   {
-    name: "Nimbus",
-    className: "text-lg font-medium tracking-tight sm:text-xl",
+    name: "Mosman Travel",
+    className: "font-serif text-lg font-medium tracking-tight sm:text-xl",
   },
   {
-    name: "FORMA",
-    className: "text-base font-medium tracking-widest sm:text-lg",
+    name: "Maxim Travel",
+    className: "text-base font-semibold tracking-[0.2em] sm:text-lg",
   },
   {
-    name: "arcline",
-    className: "font-mono text-base tracking-tight sm:text-lg",
+    name: "Mary Rossi Travel",
+    className: "font-serif text-base tracking-tight sm:text-lg",
+  },
+  {
+    name: "EMMA WHITING TRAVEL",
+    className:
+      "font-serif text-sm font-semibold tracking-[0.12em] sm:text-base",
+  },
+  {
+    name: "CONNECTIONS",
+    className: "text-lg font-bold tracking-tight sm:text-xl",
+  },
+  {
+    name: "BLACK DIAMOND GROUP",
+    className: "text-sm font-extrabold tracking-[0.12em] sm:text-base",
+  },
+  {
+    name: "FRONTIER TRAVEL",
+    className: "text-base font-semibold tracking-[0.18em] sm:text-lg",
   },
 ];
 
 const metrics = [
-  { value: "4.2B", label: "Events processed daily" },
-  { value: "38ms", label: "Median query time" },
-  { value: "99.99%", label: "Uptime last 12 months" },
-  { value: "3,100+", label: "Teams on Meridian" },
+  {
+    value: "Travel-Focused Support",
+    label: "Specialized teams for travel operations and admin workflows.",
+  },
+  {
+    value: "Cost-Effective Operations",
+    label: "Flexible support that keeps overhead controlled as you grow.",
+  },
+  {
+    value: "Accuracy & Efficiency",
+    label: "Reliable execution for high-volume back-office processes.",
+  },
+  {
+    value: "Service Quality",
+    label: "Flexible back-office support that scales with your team.",
+  },
 ];
 
 const container: Variants = {
@@ -82,6 +111,13 @@ const groupItem: Variants = {
 export function Hero20() {
   const reduceMotion = useReducedMotion();
 
+  const still: Variants = {
+    hidden: { opacity: 0 },
+    show: { opacity: 1, transition: { duration: 0.6 } },
+  };
+
+  const reveal = reduceMotion ? still : item;
+
   return (
     <section className="relative flex min-h-screen w-full items-start overflow-hidden bg-white px-4 py-16 dark:bg-neutral-950 sm:px-6 sm:py-20 lg:items-center lg:px-8">
       <motion.div
@@ -94,15 +130,20 @@ export function Hero20() {
           variants={headline}
           className="max-w-4xl text-5xl font-medium leading-[0.95] tracking-[-0.04em] text-neutral-950 dark:text-white sm:text-6xl md:text-7xl lg:text-8xl"
         >
-          Answers, not dashboards.
+          <span className="text-green-500">Reliable Services</span>, built for
+          your <span className="text-yellow-500">SUCCESS</span>
         </motion.h1>
 
         <motion.p
           variants={item}
           className="mt-7 max-w-2xl text-base leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-lg"
         >
-          Meridian reads your product data and surfaces the few decisions that
-          matter: every morning, for every team.
+          Reliable BPO Services is a trusted outsourcing company providing
+          reliable, cost-effective back-office support solutions for the travel
+          and corporate industries. We specialise in delivering accurate,
+          efficient, and flexible services that help businesses streamline
+          operations while maintaining high standards of quality and customer
+          service.
         </motion.p>
 
         <motion.div
@@ -111,9 +152,9 @@ export function Hero20() {
         >
           <button
             type="button"
-            className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-neutral-950 px-6 text-sm font-medium text-white transition-[background-color,transform] duration-200 hover:bg-neutral-800 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950 sm:w-auto"
+            className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-blue-600 px-6 text-sm font-medium text-white transition-[background-color,transform] duration-200 hover:bg-blue-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-blue-500 dark:text-white dark:hover:bg-blue-600 dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-neutral-950 sm:w-auto"
           >
-            Start free
+            Explore our Services
             <ArrowRight
               className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
               strokeWidth={1.75}
@@ -121,9 +162,13 @@ export function Hero20() {
           </button>
           <button
             type="button"
-            className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full border border-neutral-200 bg-white px-6 text-sm font-medium text-neutral-950 transition-[background-color,transform] duration-200 hover:bg-neutral-50 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-neutral-800 dark:bg-neutral-950 dark:text-white dark:hover:bg-neutral-900 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950 sm:w-auto"
+            className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-neutral-200 bg-white px-6 text-sm font-medium text-neutral-950 transition-[background-color,transform] duration-200 hover:bg-neutral-50 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-neutral-800 dark:bg-neutral-950 dark:text-white dark:hover:bg-neutral-900 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950 sm:w-auto"
           >
-            See a live board
+            Download our Newsletter
+            <Download
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
+              strokeWidth={1.75}
+            />
           </button>
         </motion.div>
 
@@ -132,7 +177,7 @@ export function Hero20() {
             variants={groupItem}
             className="text-sm text-neutral-500 dark:text-neutral-400"
           >
-            Trusted by data teams at
+            Trusted by our clients
           </motion.p>
           <div className="mx-auto mt-7 flex max-w-4xl flex-wrap items-baseline justify-center gap-x-10 gap-y-4 sm:gap-x-12 sm:[mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]">
             {wordmarks.map((mark) => (
@@ -160,7 +205,11 @@ export function Hero20() {
               <dt className="text-sm text-neutral-500 dark:text-neutral-400">
                 {metric.label}
               </dt>
-              <dd className="text-3xl font-medium tabular-nums tracking-tight text-neutral-950 dark:text-white sm:text-4xl">
+              <motion.div
+                variants={reveal}
+                className="my-14 h-1 w-20 rounded-full bg-gradient-to-r from-yellow-400 via-blue-500 to-green-500 sm:my-5"
+              />
+              <dd className="text-3xl font-medium tabular-nums tracking-tight text-neutral-950 dark:text-white sm:text-xl">
                 {metric.value}
               </dd>
             </motion.div>
