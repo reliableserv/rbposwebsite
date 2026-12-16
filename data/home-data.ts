@@ -56,7 +56,7 @@ export const clients: ClientLogo[] = [
   },
   { name: "Connections Group", src: "/client/connections%20group.png" },
   { name: "LodgeLink", src: "/client/lodgelink-logo.svg" },
-  { name: "FrontierTravel", src: "/client/frontierTravel.avif" },
+  { name: "Frontier Travel", src: "/client/frontierTravel.avif" },
 ];
 
 export const travelIndustryServices: TravelIndustryService[] = [

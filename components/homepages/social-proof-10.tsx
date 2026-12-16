@@ -1,64 +1,27 @@
 "use client";
 
 import { useState, useEffect, useId, useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { clients, testimonials } from "../../data/home-data";
 
-const testimonials = [
-  {
-    text: "I went from juggling four half-finished planning docs to one place my whole studio actually opens in the morning. That alone paid for the year.",
-    name: "Marco Alvarez",
-    handle: "@marcoalvarez",
-    date: "3:12 PM, May 14",
-    avatar:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
-  },
-  {
-    text: "What sold me wasn't a feature list, it was how quietly the thing gets out of my way when I'm trying to think.",
-    name: "Priya Sen",
-    handle: "@priyasenwrites",
-    date: "9:40 AM, May 2",
-    avatar:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
-  },
-  {
-    text: "I've been through three different project tools this year. This is the first one the team stopped complaining about by week two.",
-    name: "Jordan Ellis",
-    handle: "@jordan_ellis",
-    date: "6:05 PM, Mar 22",
-    avatar:
-      "https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=200&q=80",
-  },
-  {
-    text: "Onboarding took one afternoon and a single Loom. A month in, I'm still finding small touches that feel like someone cared.",
-    name: "Hannah Weiss",
-    handle: "@hannahweiss",
-    date: "11:18 AM, Apr 9",
-    avatar:
-      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
-  },
-  {
-    text: "We replaced a spreadsheet, two apps, and a standing meeting with this. Nobody has asked for any of them back.",
-    name: "Owen Park",
-    handle: "@owenpark",
-    date: "2:47 PM, May 1",
-    avatar:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
-  },
-];
-
-const trustAvatars = [
-  "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80",
-  "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=100&q=80",
-  "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80",
-  "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=100&q=80",
-  "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=100&q=80",
-  "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?auto=format&fit=crop&w=100&q=80",
-  "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80",
-];
-
+const clientsLogo: string[] = clients.map((client) => client.src);
+const clientTestimonials = testimonials.map((testimonial) => ({
+  text: testimonial.comment,
+  name: testimonial.name,
+  handle: testimonial.client,
+  avatar: clients.find((client) => client.name === testimonial.client)?.src,
+}));
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+const item: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+  },
+};
 export default function SocialProof10() {
   const id = useId();
   const reduce = useReducedMotion();
@@ -66,6 +29,15 @@ export default function SocialProof10() {
   const [perView, setPerView] = useState(1);
   const [viewportWidth, setViewportWidth] = useState(0);
   const viewportRef = useRef<HTMLDivElement>(null);
+
+  const reduceMotion = useReducedMotion();
+
+  const still: Variants = {
+    hidden: { opacity: 0 },
+    show: { opacity: 1, transition: { duration: 0.6 } },
+  };
+
+  const reveal = reduceMotion ? still : item;
 
   useEffect(() => {
     const el = viewportRef.current;
@@ -109,18 +81,22 @@ export default function SocialProof10() {
             id={id}
             className="max-w-4xl text-3xl font-medium leading-[1.08] tracking-tight text-neutral-950 text-balance sm:text-4xl lg:text-5xl dark:text-white"
           >
-            The quietest tool on our team, and somehow the one everybody relies on
-            most.
+            What Our Clients Say
           </h2>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-600 text-balance sm:text-lg dark:text-neutral-400">
-            A thousand small studios, indie teams, and solo founders have moved
-            their weekly planning here. Here&rsquo;s what they had to say.
+            Feedback from partners who trust Reliable Services with their daily
+            operations and support needs.
           </p>
+
+          <motion.div
+            variants={reveal}
+            className="my-14 h-1 w-20 rounded-full bg-gradient-to-r from-yellow-400 via-blue-500 to-green-500 sm:my-5"
+          />
 
           <div className="mt-10 flex flex-col items-center gap-3">
             <div className="flex -space-x-2">
-              {trustAvatars.map((src, i) => (
+              {clientsLogo.map((src, i) => (
                 <div
                   key={i}
                   className="h-9 w-9 overflow-hidden rounded-full bg-neutral-200 ring-2 ring-white dark:bg-neutral-800 dark:ring-neutral-950"
@@ -132,18 +108,21 @@ export default function SocialProof10() {
                     height={72}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </div>
               ))}
             </div>
             <p className="text-sm text-neutral-500 dark:text-neutral-400">
-              Trusted by more than 1,000 small teams
+              Trusted by our clients
             </p>
           </div>
         </motion.div>
 
-        <div ref={viewportRef} className="mt-12 w-full overflow-hidden sm:mt-16">
+        <div
+          ref={viewportRef}
+          className="mt-12 w-full overflow-hidden sm:mt-16"
+        >
           <motion.div
             className="flex"
             animate={{ x: cardWidth ? -safeIndex * cardWidth : 0 }}
@@ -158,7 +137,7 @@ export default function SocialProof10() {
                   }
             }
           >
-            {testimonials.map((t, i) => {
+            {clientTestimonials.map((t, i) => {
               const active = i === safeIndex + Math.floor(perView / 2);
               return (
                 <div
@@ -179,20 +158,7 @@ export default function SocialProof10() {
                     }`}
                   >
                     <p className="text-sm leading-relaxed text-neutral-950 sm:text-base dark:text-white">
-                      {t.text}
-                    </p>
-                    <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                      <a
-                        href="#"
-                        className="group inline-flex items-center gap-1 rounded-full font-medium text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 dark:text-white dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950"
-                      >
-                        View post
-                        <ArrowUpRight
-                          className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                          strokeWidth={1.75}
-                        />
-                      </a>
-                      <span className="text-neutral-500 dark:text-neutral-400">{t.date}</span>
+                      " {t.text} "
                     </p>
                     <div className="mt-auto flex items-center gap-3 pt-8">
                       <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
@@ -203,7 +169,7 @@ export default function SocialProof10() {
                           height={80}
                           loading="lazy"
                           decoding="async"
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-contain"
                         />
                       </div>
                       <div>

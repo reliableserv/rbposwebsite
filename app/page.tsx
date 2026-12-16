@@ -4,8 +4,8 @@ import SocialProof10 from "@/components/homepages/social-proof-10";
 import Faq11 from "@/components/homepages/faq-11";
 import Faq9 from "@/components/homepages/faq-9";
 import Logos2 from "@/components/homepages/logos-2";
-import Footer5 from "@/components/homepages/footer-5";
-import Navigation9 from "@/components/homepages/navigation-9";
+import Footer5 from "@/components/layout/footer-5";
+import Navigation9 from "@/components/layout/navigation-9";
 import Gallery4 from "@/components/homepages/gallery-4";
 import Mission from "@/components/homepages/missionvision";
 
