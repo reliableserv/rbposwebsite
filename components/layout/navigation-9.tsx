@@ -19,6 +19,7 @@ export default function Navigation9() {
     "About",
     "Legal & Policies",
     "Why Choose Us",
+    "Events",
   ];
 
   useEffect(() => {

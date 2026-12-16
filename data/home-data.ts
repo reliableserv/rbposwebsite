@@ -43,6 +43,14 @@ export type Testimonials = {
   comment: string;
 };
 
+type FaqItem = {
+  question: string;
+  answer: string;
+  contactEmail?: string;
+  contactPhone?: string;
+  contactPhoneHref?: string;
+};
+
 export const clients: ClientLogo[] = [
   { name: "Travel Beyond", src: "/client/tbg.png" },
   { name: "Spencer Travel", src: "/client/spencer%20travel.svg" },
@@ -260,29 +268,57 @@ export const teamMembers: TeamMember[] = [
   },
 ];
 
-export const serviceShowcaseImages: ShowcaseImage[] = [
+
+
+export const faqItems: readonly FaqItem[] = [
   {
-    label: "Commission Chasing",
-    src: "/services/Commission-chasing-account.png",
-  },
-  { label: "Back Office Team", src: "/services/backOffice.webp" },
-  {
-    label: "Back Office Operations",
-    src: "/services/Office-Backup-account.webp",
+    question: "What is Reliable BPO Services?",
+    answer:
+      "Reliable BPO Services is a Philippines-based Business Process Outsourcing company offering accounting and administrative support services. We are a niche firm specialising in servicing travel agencies and other industries, working with systems such as Tramada, Xero, MYOB, Travcom, as well as clients’ in-house platforms.",
   },
   {
-    label: "Admin Support",
-    src: "/services/AdminSupport.webp",
+    question: "What services do you offer?",
+    answer:
+      "We offer a wide range of services, including Tramada support services, back-office administration, bank and commission reconciliation, accounts payable and receivable, payroll support, invoicing and receipting, hotel commission chasing, customer and email support, reporting and data management, and website administration and graphic design support.",
   },
-  { label: "RBPOS Team", src: "/services/RBPOS-Staff.webp" },
-  { label: "Serko Support", src: "/services/Serko-Staffs.webp" },
-  { label: "Travel Industry Support", src: "/services/travelIndustry.webp" },
-  { label: "Travel Operations", src: "/services/Travel-Industry2.webp" },
   {
-    label: "Accounting Team",
-    src: "/services/Travel-Industry-account-staff.webp",
+    question: "What is your expertise in Tramada?",
+    answer:
+      "Our team members have nearly 8 years of hands-on Tramada experience, supporting Australian travel agencies and businesses with daily financial and operational tasks.",
   },
-  // { label: "Website Administration", src: "/services/website%20administration.png" },
+  {
+    question: "Why should we outsource to Reliable BPO Services?",
+    answer:
+      "Outsourcing with us helps businesses reduce operational costs, access experienced and trained staff, improve efficiency and productivity, focus on core business activities, and scale operations without the overhead costs of in-house hiring.",
+  },
+  {
+    question: "Where is your company located?",
+    answer:
+      "We are based in the Philippines and provide remote support services to international clients.",
+  },
+  {
+    question: "Do you only work with travel agencies?",
+    answer:
+      "No. While we specialize in Tramada and travel-related back-office support, we also provide bookkeeping, administrative, and business support services for other industries.",
+  },
+  {
+    question: "How do you ensure quality of work?",
+    answer:
+      "We focus on professionalism, communication, accountability, and continuous improvement. Our team works closely with clients to ensure tasks are completed accurately and efficiently.",
+  },
+  {
+    question: "Do you offer flexible support arrangements?",
+    answer:
+      "Yes. We can provide part-time, full-time, or task-based support depending on your business requirements.",
+  },
+  {
+    question: "How can we get started?",
+    answer:
+      "Simply contact us through email or phone to discuss your requirements, and we will be happy to provide more information about our services.",
+    contactEmail: "nica@reliablebposervices.com",
+    contactPhone: "+639560239674",
+    contactPhoneHref: "tel:+61411891080",
+  },
 ];
 
 export const officeAddress =

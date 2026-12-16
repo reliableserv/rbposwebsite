@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { travelIndustryServices } from "../../data/home-data";
 
@@ -14,9 +14,25 @@ const featuredServices = travelIndustryServices.slice(0, 4);
 
 const lastIndex = featuredServices.length - 1;
 
+const item: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
 export default function Gallery4() {
   const id = useId();
   const reduce = useReducedMotion() ?? false;
+
+  const still: Variants = {
+    hidden: { opacity: 0 },
+    show: { opacity: 1, transition: { duration: 0.6 } },
+  };
+
+  const reveal = reduce ? still : item;
 
   const [active, setActive] = useState(0);
   const [entered, setEntered] = useState(false);
@@ -99,6 +115,11 @@ export default function Gallery4() {
             A quick look at the services our team delivers to help travel
             businesses stay efficient, organized, and ready to grow.
           </p>
+
+          <motion.div
+            variants={reveal}
+            className="my-14 h-1 w-20 rounded-full bg-gradient-to-r from-yellow-400 via-blue-500 to-green-500 sm:my-5"
+          />
 
           <a
             href="#"
