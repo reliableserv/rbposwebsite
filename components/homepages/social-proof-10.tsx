@@ -62,7 +62,7 @@ export default function SocialProof10() {
   const next = () => setIndex((i) => Math.min(maxIndex, i + 1));
 
   const roundButton =
-    "grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-neutral-200 bg-white text-neutral-950 transition-[background-color,transform] duration-200 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white disabled:active:scale-100 dark:border-neutral-800 dark:bg-neutral-950 dark:text-white dark:hover:bg-neutral-900 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950 dark:disabled:hover:bg-neutral-950";
+    "grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-neutral-200 bg-blue-600 text-neutral-950 transition-[background-color,transform] duration-200 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white disabled:active:scale-100 dark:border-neutral-800 dark:bg-neutral-950 dark:text-white dark:hover:bg-neutral-900 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950 dark:disabled:hover:bg-neutral-950";
 
   return (
     <section

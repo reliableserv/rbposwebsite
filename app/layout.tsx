@@ -10,8 +10,9 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "Untitled landing page",
-  description: "Built with React Bits Pro.",
+  title: "RBPOS - Reliable BPO Services",
+  description:
+    "Built for the travel industry, RBPOS is a reliable BPO services provider that offers back-office and customer support solutions to help businesses streamline their operations and enhance customer experiences.",
 };
 
 export default function RootLayout({
