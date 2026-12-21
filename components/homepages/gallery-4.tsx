@@ -5,6 +5,7 @@ import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { travelIndustryServices } from "../../data/home-data";
+import Link from "next/link";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const GROW = 7;
@@ -158,19 +159,25 @@ export default function Gallery4() {
                   }
                 }}
                 onPointerLeave={clearIntent}
-                className="relative min-h-0 min-w-0 basis-0 overflow-hidden rounded-[18px] bg-neutral-100 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-neutral-950 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-white lg:rounded-[24px] dark:bg-neutral-900 dark:has-[:focus-visible]:ring-white dark:has-[:focus-visible]:ring-offset-neutral-950"
+                className="relative min-h-0 min-w-0 basis-0 overflow-hidden rounded-[18px] bg-neutral-100 lg:rounded-[24px] dark:bg-neutral-900"
               >
-                {/* Service Image */}
-                <img
-                  src={service.imageSrc}
-                  alt={service.imageAlt}
-                  width={1100}
-                  height={1100}
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                  className="absolute max-w-none object-cover max-lg:inset-x-0 max-lg:top-1/2 max-lg:h-[417px] max-lg:w-full max-lg:-translate-y-1/2 lg:inset-y-0 lg:left-1/2 lg:h-full lg:w-[calc((100cqw-2.25rem)*0.7)] lg:-translate-x-1/2 dark:brightness-90"
-                />
+                <Link
+                  href="/services/#services"
+                  className="absolute inset-0 z-10 cursor-pointer"
+                  aria-label={`Explore ${service.title}`}
+                >
+                  {/* Service Image */}
+                  <img
+                    src={service.imageSrc}
+                    alt={service.imageAlt}
+                    width={1100}
+                    height={1100}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="absolute max-w-none object-cover max-lg:inset-x-0 max-lg:top-1/2 max-lg:h-[417px] max-lg:w-full max-lg:-translate-y-1/2 lg:inset-y-0 lg:left-1/2 lg:h-full lg:w-[calc((100cqw-2.25rem)*0.7)] lg:-translate-x-1/2 dark:brightness-90"
+                  />
+                </Link>
 
                 {/* Image Gradient */}
                 <motion.span

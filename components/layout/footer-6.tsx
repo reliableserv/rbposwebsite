@@ -1,6 +1,6 @@
 "use client";
 
-import { Linkedin, Twitter, SquarePen } from "lucide-react";
+import { Linkedin, Facebook } from "lucide-react";
 import { travelIndustryServices, socialLinks } from "@/data/home-data";
 import Link from "next/link";
 
@@ -121,20 +121,20 @@ export function Footer6() {
             </span>
 
             <div className="flex items-center gap-2">
-              <Link
-                href="#"
-                aria-label="LinkedIn"
-                className="flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors duration-200 hover:bg-white/10 dark:text-neutral-950 dark:hover:bg-neutral-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 dark:focus-visible:ring-neutral-950 dark:focus-visible:ring-offset-white"
-              >
-                <Linkedin className="h-5 w-5" strokeWidth={1.75} />
-              </Link>
-              <Link
-                href="#"
-                aria-label="Twitter"
-                className="flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors duration-200 hover:bg-white/10 dark:text-neutral-950 dark:hover:bg-neutral-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 dark:focus-visible:ring-neutral-950 dark:focus-visible:ring-offset-white"
-              >
-                <Twitter className="h-5 w-5" strokeWidth={1.75} />
-              </Link>
+              {socialLinks.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    aria-label={item.label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors duration-200 hover:bg-white/10 dark:text-neutral-950 dark:hover:bg-neutral-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 dark:focus-visible:ring-neutral-950 dark:focus-visible:ring-offset-white"
+                  >
+                    <Icon className="h-5 w-5" strokeWidth={1.75} />
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>

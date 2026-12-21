@@ -1,4 +1,4 @@
-
+import { Facebook, Linkedin } from "lucide-react";
 
 export type ClientLogo = {
   name: string;
@@ -205,7 +205,7 @@ export const travelIndustryServices: TravelIndustryService[] = [
   {
   slug: "travel-consultant",
   title: "Travel Consultant",
-  imageSrc: "/services/Serko-staff.webp",
+  imageSrc: "/services/travel-consultant.jpg",
   imageAlt: "Travel consultant assisting clients with personalized travel planning",
   description:
     "Providing expert travel planning, advisory, and coordination services for individuals, groups, and corporate clients. Support includes creating personalized itineraries, arranging travel bookings, managing travel requirements, and delivering exceptional customer service to ensure seamless and memorable travel experiences.",
@@ -239,7 +239,7 @@ export const travelIndustryServices: TravelIndustryService[] = [
 {
   slug: "fares-and-ticketing-assistance",
   title: "Fares and Ticketing Assistance",
-  imageSrc: "/services/Serko-staff.webp",
+  imageSrc: "/services/faresticketing.jpg",
   imageAlt: "Travel ticketing and booking assistance illustration",
   description:
     "Providing specialized support for searching fares, booking, rebooking, and managing airline, hotel, and travel tickets accurately and efficiently. Services include fare comparison, ticket issuance, booking modifications, refund processing, and customer assistance to ensure cost-effective and hassle-free travel arrangements.",
@@ -267,7 +267,7 @@ export const travelIndustryServices: TravelIndustryService[] = [
 {
   slug: "it-support-assistance",
   title: "IT Support Assistance",
-  imageSrc: "/services/Serko-staff.webp",
+  imageSrc: "/services/itservices.jpg",
   imageAlt: "IT support specialist providing technical assistance and system maintenance",
   description:
     "Providing reliable technical support to help businesses and individuals set up, manage, troubleshoot, and maintain their computers, software, networks, and systems. Services include resolving technical issues, managing IT infrastructure, maintaining system security, and ensuring smooth and efficient daily operations.",
@@ -295,7 +295,7 @@ export const travelIndustryServices: TravelIndustryService[] = [
 {
   slug: "marketing-social-media-assistance",
   title: "Marketing / Social Media Assistance",
-  imageSrc: "/services/Serko-staff.webp",
+  imageSrc: "/services/marketing.jpg",
   imageAlt: "Digital marketing and social media management illustration",
   description:
     "Providing outsourced marketing and social media support to help businesses plan, execute, and manage their online marketing efforts. Services include content creation, social media management, audience engagement, marketing operations, and performance tracking to build brand awareness, generate leads, and drive business growth.",
@@ -410,6 +410,18 @@ export const serviceShowcaseImages: ShowcaseImage[] = [
     label: "Accounting Team",
     src: "/services/Travel-Industry-account-staff.webp",
   },
+  {
+    label: "IT Support Assistance",
+    src: "/services/itservices.jpg",
+  },
+  {
+    label: "Travel Consultant / Fare and Ticketing",
+    src: "/services/travel-consultant.jpg",
+  },
+  {
+    label: "Marketing / Social Media Assistance",
+    src: "/services/marketing.jpg",
+  },
   // { label: "Website Administration", src: "/services/website%20administration.png" },
 ];
 
@@ -502,13 +514,13 @@ export const testimonials: Testimonials[] = [
 
 export const socialLinks = [
   {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/company/reliable-bpo-services-co-ltd/posts/?feedView=all",
-    icon: 'Linkedin',
+    label: "Facebook",
+    href: "https://www.facebook.com/your-page",
+    icon: Facebook,
   },
   {
-    label: "Facebook",
-    href: "https://www.facebook.com/reliablebposervices",
-    icon: 'Facebook',
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/your-company",
+    icon: Linkedin,
   },
-]
+];

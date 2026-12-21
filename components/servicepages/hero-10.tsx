@@ -67,6 +67,12 @@ export function Hero10() {
           <motion.button
             type="button"
             {...rise(0.18)}
+            onClick={() => {
+              document.getElementById("services")?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }}
             className="group mt-8 inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-blue-600 px-6 text-sm font-medium text-white transition-[background-color,transform] duration-200 hover:bg-blue-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-blue-500 dark:text-white dark:hover:bg-blue-600 dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-neutral-950"
           >
             Explore Services Now
