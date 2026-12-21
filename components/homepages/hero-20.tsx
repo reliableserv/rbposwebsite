@@ -2,6 +2,7 @@
 
 import { ArrowRight, Download } from "lucide-react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
+import Link from "next/link";
 
 const wordmarks = [
   {
@@ -131,7 +132,7 @@ export function Hero20() {
           className="max-w-4xl text-5xl font-medium leading-[0.95] tracking-[-0.04em] text-neutral-950 dark:text-white sm:text-6xl md:text-7xl lg:text-8xl"
         >
           <span className="text-green-500">Reliable Services</span>, built for
-          your <span className="text-yellow-500">SUCCESS</span>
+          your <span className="text-yellow-300">SUCCESS</span>
         </motion.h1>
 
         <motion.p
@@ -150,16 +151,17 @@ export function Hero20() {
           variants={item}
           className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
         >
-          <button
+          <Link
             type="button"
             className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-blue-600 px-6 text-sm font-medium text-white transition-[background-color,transform] duration-200 hover:bg-blue-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:bg-blue-500 dark:text-white dark:hover:bg-blue-600 dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-neutral-950 sm:w-auto"
+            href={"/services/#services"}
           >
             Explore our Services
             <ArrowRight
               className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
               strokeWidth={1.75}
             />
-          </button>
+          </Link>
           <button
             type="button"
             className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-neutral-200 bg-white px-6 text-sm font-medium text-neutral-950 transition-[background-color,transform] duration-200 hover:bg-neutral-50 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-neutral-800 dark:bg-neutral-950 dark:text-white dark:hover:bg-neutral-900 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950 sm:w-auto"

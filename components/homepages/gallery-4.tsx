@@ -106,7 +106,7 @@ export default function Gallery4() {
         >
           <h2
             id={id}
-            className="text-balance text-3xl font-medium leading-[1.08] tracking-tight text-neutral-950 sm:text-4xl lg:text-5xl dark:text-white"
+            className="text-balance text-3xl font-medium leading-[1.08] tracking-tight text-yellow-300 sm:text-4xl lg:text-5xl dark:text-white"
           >
             Explore Our Core Support Solutions
           </h2>

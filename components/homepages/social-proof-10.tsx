@@ -79,7 +79,7 @@ export default function SocialProof10() {
         >
           <h2
             id={id}
-            className="max-w-4xl text-3xl font-medium leading-[1.08] tracking-tight text-neutral-950 text-balance sm:text-4xl lg:text-5xl dark:text-white"
+            className="max-w-4xl text-3xl font-medium leading-[1.08] tracking-tight text-green-500 text-balance sm:text-4xl lg:text-5xl dark:text-white"
           >
             What Our Clients Say
           </h2>

@@ -1,3 +1,5 @@
+
+
 export type ClientLogo = {
   name: string;
   src: string;
@@ -200,6 +202,124 @@ export const travelIndustryServices: TravelIndustryService[] = [
       },
     ],
   },
+  {
+  slug: "travel-consultant",
+  title: "Travel Consultant",
+  imageSrc: "/services/Serko-staff.webp",
+  imageAlt: "Travel consultant assisting clients with personalized travel planning",
+  description:
+    "Providing expert travel planning, advisory, and coordination services for individuals, groups, and corporate clients. Support includes creating personalized itineraries, arranging travel bookings, managing travel requirements, and delivering exceptional customer service to ensure seamless and memorable travel experiences.",
+  offerings: [
+    {
+      number: "1.",
+      title: "Travel Planning & Advisory",
+      description:
+        "Understanding client needs, budgets, and preferences while recommending destinations, airlines, hotels, cruises, and tours, and creating customized travel itineraries.",
+    },
+    {
+      number: "2.",
+      title: "Bookings & Coordination",
+      description:
+        "Arranging flights, accommodations, transfers, travel insurance, and activities while providing guidance on visas, travel documents, and entry requirements.",
+    },
+    {
+      number: "3.",
+      title: "Travel Changes & Assistance",
+      description:
+        "Managing booking changes, cancellations, and special requests to ensure smooth travel arrangements and minimize disruptions.",
+    },
+    {
+      number: "4.",
+      title: "Customer Service & Support",
+      description:
+        "Providing pre-travel briefings, travel tips, on-trip assistance, and post-travel support while building long-term client relationships and managing loyalty programs.",
+    },
+  ],
+},
+{
+  slug: "fares-and-ticketing-assistance",
+  title: "Fares and Ticketing Assistance",
+  imageSrc: "/services/Serko-staff.webp",
+  imageAlt: "Travel ticketing and booking assistance illustration",
+  description:
+    "Providing specialized support for searching fares, booking, rebooking, and managing airline, hotel, and travel tickets accurately and efficiently. Services include fare comparison, ticket issuance, booking modifications, refund processing, and customer assistance to ensure cost-effective and hassle-free travel arrangements.",
+  offerings: [
+    {
+      number: "1.",
+      title: "Fare Search & Booking",
+      description:
+        "Searching and comparing flight options, fares, routes, and availability through GDS platforms such as Amadeus, Sabre, and Travelport or online booking portals. Includes ticket issuance, reissuance, voiding, and hotel, tour, and transfer bookings.",
+    },
+    {
+      number: "2.",
+      title: "Ticket Management",
+      description:
+        "Handling date changes, cancellations, refunds, and ticket exchanges while reviewing fare rules, baggage policies, and applicable penalties. Includes processing EMDs, vouchers, and airline schedule changes.",
+    },
+    {
+      number: "3.",
+      title: "Customer Support",
+      description:
+        "Preparing travel itineraries, quotations, and invoices while assisting passengers with check-in, seat selection, and special requests. Resolving booking errors and providing support during travel disruptions.",
+    },
+  ],
+},
+{
+  slug: "it-support-assistance",
+  title: "IT Support Assistance",
+  imageSrc: "/services/Serko-staff.webp",
+  imageAlt: "IT support specialist providing technical assistance and system maintenance",
+  description:
+    "Providing reliable technical support to help businesses and individuals set up, manage, troubleshoot, and maintain their computers, software, networks, and systems. Services include resolving technical issues, managing IT infrastructure, maintaining system security, and ensuring smooth and efficient daily operations.",
+  offerings: [
+    {
+      number: "1.",
+      title: "Technical Troubleshooting",
+      description:
+        "Diagnosing and resolving hardware, software, and connectivity issues. Includes printer, email, and system setup and support, as well as assistance with Windows, Mac, Office 365, and Google Workspace.",
+    },
+    {
+      number: "2.",
+      title: "System & Network Management",
+      description:
+        "Setting up and maintaining networks, Wi-Fi, VPN, and file-sharing systems. Includes software installation, updates, license management, data backup, recovery, and cloud storage assistance.",
+    },
+    {
+      number: "3.",
+      title: "Security & Maintenance",
+      description:
+        "Supporting system security through antivirus, firewall configuration, and cybersecurity best practices. Includes user account management, access control, preventive maintenance, and system monitoring.",
+    },
+  ],
+},
+{
+  slug: "marketing-social-media-assistance",
+  title: "Marketing / Social Media Assistance",
+  imageSrc: "/services/Serko-staff.webp",
+  imageAlt: "Digital marketing and social media management illustration",
+  description:
+    "Providing outsourced marketing and social media support to help businesses plan, execute, and manage their online marketing efforts. Services include content creation, social media management, audience engagement, marketing operations, and performance tracking to build brand awareness, generate leads, and drive business growth.",
+  offerings: [
+    {
+      number: "1.",
+      title: "Social Media Management",
+      description:
+        "Creating, scheduling, and publishing content across platforms such as Facebook, Instagram, LinkedIn, TikTok, X, and YouTube. Includes writing captions, hashtags, and short-form copy, managing comments and messages, and growing followers and engagement.",
+    },
+    {
+      number: "2.",
+      title: "Content Creation Support",
+      description:
+        "Designing basic graphics using tools like Canva and CapCut, editing short-form videos, Reels, and Stories, and assisting with blog posts, newsletters, and email marketing content.",
+    },
+    {
+      number: "3.",
+      title: "Marketing Operations",
+      description:
+        "Planning content calendars, monitoring social media analytics, preparing monthly performance reports, and conducting hashtag and competitor research. Includes advertising support for boosted posts, Facebook and Meta Ads, Google Ads, basic SEO, and website updates.",
+    },
+  ],
+},
 ];
 
 export const offeringAccentStyles: OfferingAccentStyle[] = [
@@ -248,7 +368,7 @@ export const teamMembers: TeamMember[] = [
     imageSrc: "/team/elizabeth-removebg-preview.png",
     linkedin: "",
     email: "ElizabethB.RBPOS@gmail.com",
-    telephone: "tel:+639202286844/",
+    telephone: "tel:+639202286844",
   },
   {
     name: "Mizraem Conde",
@@ -256,7 +376,7 @@ export const teamMembers: TeamMember[] = [
     imageSrc: "/team/mizraem-removebg-preview.png",
     linkedin: "",
     email: "MizraemC.RBPOS@gmail.com",
-    telephone: "tel:+639063512697/",
+    telephone: "tel:+639063512697",
   },
   {
     name: "Nica Dacanay",
@@ -264,11 +384,34 @@ export const teamMembers: TeamMember[] = [
     imageSrc: "/team/nicadacanay.jpg",
     linkedin: "",
     email: "nica@reliablebposervices.com",
-    telephone: "tel:+639560239674/",
+    telephone: "tel:+639560239674",
   },
 ];
 
-
+export const serviceShowcaseImages: ShowcaseImage[] = [
+  {
+    label: "Commission Chasing",
+    src: "/services/Commission-chasing-account.png",
+  },
+  { label: "Back Office Team", src: "/services/backOffice.webp" },
+  {
+    label: "Back Office Operations",
+    src: "/services/Office-Backup-account.webp",
+  },
+  {
+    label: "Admin Support",
+    src: "/services/AdminSupport.webp",
+  },
+  { label: "RBPOS Team", src: "/services/RBPOS-Staff.webp" },
+  { label: "Serko Support", src: "/services/Serko-Staffs.webp" },
+  { label: "Travel Industry Support", src: "/services/travelIndustry.webp" },
+  { label: "Travel Operations", src: "/services/Travel-Industry2.webp" },
+  {
+    label: "Accounting Team",
+    src: "/services/Travel-Industry-account-staff.webp",
+  },
+  // { label: "Website Administration", src: "/services/website%20administration.png" },
+];
 
 export const faqItems: readonly FaqItem[] = [
   {
@@ -357,4 +500,15 @@ export const testimonials: Testimonials[] = [
   },
 ];
 
-/* Kung ikaw man */
+export const socialLinks = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/reliable-bpo-services-co-ltd/posts/?feedView=all",
+    icon: 'Linkedin',
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/reliablebposervices",
+    icon: 'Facebook',
+  },
+]

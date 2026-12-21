@@ -1,7 +1,8 @@
 "use client";
 
 import { Linkedin, Twitter, SquarePen } from "lucide-react";
-import { travelIndustryServices } from "@/data/home-data";
+import { travelIndustryServices, socialLinks } from "@/data/home-data";
+import Link from "next/link";
 
 const services = travelIndustryServices.map((service) => service.title);
 
@@ -17,12 +18,12 @@ export function Footer6() {
             <ul className="flex flex-col space-y-4">
               {services.map((item) => (
                 <li key={item}>
-                  <a
-                    href="#"
+                  <Link
+                    href="/services#services"
                     className="rounded-md text-2xl font-medium tracking-tight text-neutral-950 transition-colors duration-200 hover:text-neutral-500 dark:text-white dark:hover:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950"
                   >
                     {item}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -42,12 +43,16 @@ export function Footer6() {
                 "Events",
               ].map((item) => (
                 <li key={item}>
-                  <a
-                    href="#"
+                  <Link
+                    href={
+                      item === "Why Choose Us"
+                        ? "/why-choose-us"
+                        : `/${item.toLowerCase()}`
+                    }
                     className="rounded-md text-2xl font-medium tracking-tight text-neutral-950 transition-colors duration-200 hover:text-neutral-500 dark:text-white dark:hover:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950"
                   >
                     {item}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -59,20 +64,20 @@ export function Footer6() {
             </h3>
             <ul className="flex flex-col space-y-4">
               <li key="Email">
-                <a
+                <Link
                   href="mailto:nica@reliablebposervices.com"
                   className="rounded-md text-2xl font-medium tracking-tight text-neutral-950 transition-colors duration-200 hover:text-neutral-500 dark:text-white dark:hover:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950"
                 >
                   Email
-                </a>
+                </Link>
               </li>
               <li key="phone">
-                <a
+                <Link
                   href="tel:+639560239674"
                   className="rounded-md text-2xl font-medium tracking-tight text-neutral-950 transition-colors duration-200 hover:text-neutral-500 dark:text-white dark:hover:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950"
                 >
                   Call
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -116,27 +121,20 @@ export function Footer6() {
             </span>
 
             <div className="flex items-center gap-2">
-              <a
+              <Link
                 href="#"
                 aria-label="LinkedIn"
                 className="flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors duration-200 hover:bg-white/10 dark:text-neutral-950 dark:hover:bg-neutral-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 dark:focus-visible:ring-neutral-950 dark:focus-visible:ring-offset-white"
               >
                 <Linkedin className="h-5 w-5" strokeWidth={1.75} />
-              </a>
-              <a
+              </Link>
+              <Link
                 href="#"
                 aria-label="Twitter"
                 className="flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors duration-200 hover:bg-white/10 dark:text-neutral-950 dark:hover:bg-neutral-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 dark:focus-visible:ring-neutral-950 dark:focus-visible:ring-offset-white"
               >
                 <Twitter className="h-5 w-5" strokeWidth={1.75} />
-              </a>
-              <a
-                href="#"
-                aria-label="Blog"
-                className="flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors duration-200 hover:bg-white/10 dark:text-neutral-950 dark:hover:bg-neutral-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 dark:focus-visible:ring-neutral-950 dark:focus-visible:ring-offset-white"
-              >
-                <SquarePen className="h-5 w-5" strokeWidth={1.75} />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

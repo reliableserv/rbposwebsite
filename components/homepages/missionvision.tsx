@@ -162,7 +162,7 @@ export default function Mission() {
             <motion.h2
               id={`${id}-welcome`}
               variants={reveal}
-              className=" text-4xl leading-[1.08] tracking-tight text-neutral-950 text-balance sm:text-5xl md:text-6xl dark:text-white"
+              className=" text-4xl leading-[1.08] tracking-tight text-green-600 text-balance sm:text-5xl md:text-6xl dark:text-white"
             >
               Welcome to Reliable Services
             </motion.h2>

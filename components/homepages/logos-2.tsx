@@ -25,7 +25,7 @@ export default function Logos2() {
         >
           <h2
             id={id}
-            className="text-3xl font-medium tracking-tight text-neutral-950 sm:text-4xl dark:text-white"
+            className="text-3xl font-medium tracking-tight text-green-500 sm:text-4xl dark:text-white"
           >
             We're More Than Just a Partner to Our Clients. We Treat Them Like
             Family

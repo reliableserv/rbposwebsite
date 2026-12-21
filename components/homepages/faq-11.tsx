@@ -48,7 +48,7 @@ export default function Faq11() {
         >
           <h2
             id={`${id}-heading`}
-            className="text-3xl font-medium leading-[1.08] tracking-tight text-neutral-950 text-balance sm:text-4xl lg:text-5xl dark:text-white"
+            className="text-3xl font-medium leading-[1.08] tracking-tight text-yellow-300 text-balance sm:text-4xl lg:text-5xl dark:text-white"
           >
             Frequently Asked Questions
           </h2>
