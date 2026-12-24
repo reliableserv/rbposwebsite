@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
 import Navigation9 from "@/components/layout/navigation-9";
+import Banner3 from "@/components/layout/banner-3";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -26,6 +27,7 @@ export default function RootLayout({
       <body className={`${roboto.variable} antialiased`}>
         <Navigation9 />
         {children}
+        <Banner3 />
       </body>
     </html>
   );

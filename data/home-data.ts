@@ -357,7 +357,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: "Venus Salud",
     role: "General Manager",
-    imageSrc: "/team/general%20manager.png",
+    imageSrc: "/team/general%20manager1.png",
     linkedin: "",
     email: "finance@reliablebposervices.com",
     telephone: "tel:+639165161134",
@@ -381,7 +381,7 @@ export const teamMembers: TeamMember[] = [
   {
     name: "Nica Dacanay",
     role: "Marketing and Client Relations",
-    imageSrc: "/team/nicadacanay.jpg",
+    imageSrc: "/team/nicadacanay.png",
     linkedin: "",
     email: "nica@reliablebposervices.com",
     telephone: "tel:+639560239674",
