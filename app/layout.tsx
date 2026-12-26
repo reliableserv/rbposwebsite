@@ -3,6 +3,7 @@ import { Roboto } from "next/font/google";
 import "./globals.css";
 import Navigation9 from "@/components/layout/navigation-9";
 import Banner3 from "@/components/layout/banner-3";
+import { Analytics } from "@vercel/analytics/next";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -28,6 +29,7 @@ export default function RootLayout({
         <Navigation9 />
         {children}
         <Banner3 />
+        <Analytics />
       </body>
     </html>
   );

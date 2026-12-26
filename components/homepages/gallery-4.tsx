@@ -12,7 +12,6 @@ const GROW = 7;
 const INTENT_MS = 150;
 
 const featuredServices = travelIndustryServices.slice(0, 4);
-
 const lastIndex = featuredServices.length - 1;
 
 const item: Variants = {
@@ -20,7 +19,10 @@ const item: Variants = {
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+    transition: {
+      duration: 0.6,
+      ease: EASE,
+    },
   },
 };
 
@@ -28,18 +30,10 @@ export default function Gallery4() {
   const id = useId();
   const reduce = useReducedMotion() ?? false;
 
-  const still: Variants = {
-    hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { duration: 0.6 } },
-  };
-
-  const reveal = reduce ? still : item;
-
   const [active, setActive] = useState(0);
-  const [entered, setEntered] = useState(false);
 
   const intent = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const links = useRef<(HTMLAnchorElement | null)[]>([]);
 
   const clearIntent = () => {
     if (intent.current === null) return;
@@ -64,7 +58,9 @@ export default function Gallery4() {
     }, INTENT_MS);
   };
 
-  useEffect(() => clearIntent, []);
+  useEffect(() => {
+    return () => clearIntent();
+  }, []);
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLUListElement>) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -84,12 +80,19 @@ export default function Gallery4() {
 
     event.preventDefault();
 
-    buttons.current[Math.min(Math.max(target, 0), lastIndex)]?.focus();
+    const nextIndex = Math.min(Math.max(target, 0), lastIndex);
+
+    openNow(nextIndex);
+    links.current[nextIndex]?.focus();
   };
 
   const grow = reduce
     ? { duration: 0 }
-    : { type: "spring" as const, bounce: 0, duration: 0.8 };
+    : {
+        type: "spring" as const,
+        bounce: 0,
+        duration: 0.8,
+      };
 
   return (
     <section
@@ -118,12 +121,15 @@ export default function Gallery4() {
           </p>
 
           <motion.div
-            variants={reveal}
+            variants={reduce ? undefined : item}
+            initial={reduce ? false : "hidden"}
+            whileInView={reduce ? undefined : "show"}
+            viewport={{ once: true }}
             className="my-14 h-1 w-20 rounded-full bg-gradient-to-r from-yellow-400 via-blue-500 to-green-500 sm:my-5"
           />
 
-          <a
-            href="#"
+          <Link
+            href="/services/#services"
             className="group mt-6 inline-flex items-center gap-2 whitespace-nowrap rounded-full text-sm font-medium text-neutral-950 transition-colors duration-200 hover:text-neutral-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-4 focus-visible:ring-offset-white sm:text-base dark:text-white dark:hover:text-neutral-300 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950"
           >
             Explore our services
@@ -131,7 +137,7 @@ export default function Gallery4() {
               className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
               strokeWidth={1.75}
             />
-          </a>
+          </Link>
         </motion.div>
 
         {/* Featured Services Gallery */}
@@ -139,19 +145,19 @@ export default function Gallery4() {
           aria-label="Featured travel industry services"
           onKeyDown={onKeyDown}
           onPointerLeave={clearIntent}
-          onViewportEnter={() => setEntered(true)}
-          viewport={{ once: true, amount: 0.35 }}
           className="@container mt-12 flex h-[620px] select-none flex-col gap-2 sm:mt-16 lg:h-[600px] lg:flex-row lg:gap-3"
         >
           {featuredServices.map((service, index) => {
-            const open = entered && index === active;
+            const open = index === active;
             const captionId = `${id}-service-${index}`;
 
             return (
               <motion.li
                 key={service.slug}
                 initial={false}
-                animate={{ flexGrow: open ? GROW : 1 }}
+                animate={{
+                  flexGrow: open ? GROW : 1,
+                }}
                 transition={grow}
                 onPointerEnter={(event) => {
                   if (event.pointerType === "mouse") {
@@ -161,10 +167,17 @@ export default function Gallery4() {
                 onPointerLeave={clearIntent}
                 className="relative min-h-0 min-w-0 basis-0 overflow-hidden rounded-[18px] bg-neutral-100 lg:rounded-[24px] dark:bg-neutral-900"
               >
+                {/* Service Link */}
                 <Link
+                  ref={(node) => {
+                    links.current[index] = node;
+                  }}
                   href="/services/#services"
-                  className="absolute inset-0 z-10 cursor-pointer"
-                  aria-label={`Explore ${service.title}`}
+                  aria-label={`Explore ${service.title}: ${service.description}`}
+                  aria-describedby={open ? captionId : undefined}
+                  onFocus={() => openNow(index)}
+                  onClick={() => openNow(index)}
+                  className="absolute inset-0 z-10 cursor-pointer rounded-[inherit] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
                 >
                   {/* Service Image */}
                   <img
@@ -183,12 +196,14 @@ export default function Gallery4() {
                 <motion.span
                   aria-hidden="true"
                   initial={false}
-                  animate={{ opacity: open ? 1 : 0 }}
+                  animate={{
+                    opacity: open ? 1 : 0,
+                  }}
                   transition={{
                     duration: reduce ? 0 : open ? 0.6 : 0.25,
                     ease: EASE,
                   }}
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-neutral-950/75 via-neutral-950/30 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-neutral-950/75 via-neutral-950/30 to-transparent"
                 />
 
                 {/* Service Information */}
@@ -196,15 +211,17 @@ export default function Gallery4() {
                   id={captionId}
                   aria-hidden={!open}
                   initial={false}
-                  animate={{ opacity: open ? 1 : 0 }}
-                  transition={{
-                    duration: reduce ? 0 : open ? 0.45 : 0.15,
-                    ease: EASE,
-                    delay: open && !reduce ? 0.24 : 0,
+                  animate={{
+                    opacity: open ? 1 : 0,
+                    y: open ? 0 : 12,
                   }}
-                  className="pointer-events-none absolute bottom-0 left-0 w-[min(30rem,100cqw)] p-5 sm:p-7"
+                  transition={{
+                    duration: reduce ? 0 : 0.4,
+                    ease: EASE,
+                  }}
+                  className="pointer-events-none absolute bottom-0 left-0 z-20 w-full max-w-[30rem] p-5 sm:p-7"
                 >
-                  <h3 className="text-xl font-medium tracking-tight text-white sm:text-2xl">
+                  <h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
                     {service.title}
                   </h3>
 
@@ -216,21 +233,7 @@ export default function Gallery4() {
                 {/* Border Overlay */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-neutral-950/[0.06] dark:ring-white/[0.08]"
-                />
-
-                {/* Interactive Button */}
-                <button
-                  ref={(node) => {
-                    buttons.current[index] = node;
-                  }}
-                  type="button"
-                  aria-expanded={open}
-                  aria-controls={captionId}
-                  aria-label={service.title}
-                  onClick={() => openNow(index)}
-                  onFocus={() => openNow(index)}
-                  className="absolute inset-0 cursor-pointer rounded-[inherit] focus-visible:outline-none"
+                  className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] ring-1 ring-inset ring-neutral-950/[0.06] dark:ring-white/[0.08]"
                 />
               </motion.li>
             );
