@@ -162,8 +162,9 @@ export function Hero20() {
               strokeWidth={1.75}
             />
           </Link>
-          <button
-            type="button"
+          <Link
+            href="/newsletter/NEWSLETTER%202026.pdf"
+            download="NEWSLETTER 2026.pdf"
             className="group inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-neutral-200 bg-white px-6 text-sm font-medium text-neutral-950 transition-[background-color,transform] duration-200 hover:bg-neutral-50 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:border-neutral-800 dark:bg-neutral-950 dark:text-white dark:hover:bg-neutral-900 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950 sm:w-auto"
           >
             Download our Newsletter
@@ -171,7 +172,7 @@ export function Hero20() {
               className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
               strokeWidth={1.75}
             />
-          </button>
+          </Link>
         </motion.div>
 
         <motion.div variants={group} className="mt-20 w-full">
