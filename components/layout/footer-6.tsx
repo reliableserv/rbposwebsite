@@ -47,7 +47,9 @@ export function Footer6() {
                     href={
                       item === "Why Choose Us"
                         ? "/why-choose-us"
-                        : `/${item.toLowerCase()}`
+                        : item === "Legal & Policies"
+                          ? "/legal-polices"
+                          : `/${item.toLowerCase()}`
                     }
                     className="rounded-md text-2xl font-medium tracking-tight text-neutral-950 transition-colors duration-200 hover:text-neutral-500 dark:text-white dark:hover:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950"
                   >
